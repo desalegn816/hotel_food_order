@@ -1,0 +1,148 @@
+/* assets/css/style.css */
+/* Fonts loaded via <link> in HTML for better performance */
+
+:root {
+    --primary-color: #0A3622;
+    --secondary-color: #D4AF37;
+    --secondary-hover: #b5952f;
+    --bg-light: #F8F9FA;
+    --text-dark: #212529;
+    --card-shadow: 0 4px 15px rgba(0,0,0,0.08);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+    font-family: 'Outfit', 'Noto Sans Ethiopic', sans-serif;
+    background-color: var(--bg-light);
+    color: var(--text-dark);
+    -webkit-font-smoothing: antialiased;
+}
+
+/* ── Navbar ── */
+.navbar {
+    background-color: var(--primary-color) !important;
+    border-bottom: 3px solid var(--secondary-color);
+}
+.navbar-brand { color: var(--secondary-color) !important; }
+
+/* ── Hero ── */
+.hero-banner {
+    background: linear-gradient(135deg, var(--primary-color) 0%, #1a5c3a 100%);
+    color: #fff;
+}
+.hero-banner h1 { color: var(--secondary-color); }
+.hero-banner p  { color: rgba(255,255,255,.75); }
+
+/* ── Buttons ── */
+.btn-primary {
+    background-color: var(--secondary-color);
+    border-color: var(--secondary-color);
+    color: var(--primary-color);
+    font-weight: 600;
+}
+.btn-primary:hover, .btn-primary:focus {
+    background-color: var(--secondary-hover);
+    border-color: var(--secondary-hover);
+    color: var(--primary-color);
+}
+.btn-outline-primary {
+    border-color: var(--secondary-color);
+    color: var(--primary-color);
+}
+.btn-outline-primary:hover,
+.btn-check:checked + .btn-outline-primary {
+    background-color: var(--secondary-color);
+    color: var(--primary-color);
+    border-color: var(--secondary-color);
+}
+
+/* ── Text helpers ── */
+.text-primary { color: var(--primary-color) !important; }
+.bg-danger     { background-color: #dc3545 !important; }
+
+/* ── Menu Cards ── */
+.menu-card {
+    border-radius: 12px;
+    transition: transform .2s ease, box-shadow .2s ease;
+}
+.menu-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0,0,0,.12) !important;
+}
+.card-title { color: var(--primary-color); }
+
+/* ── Modal ── */
+.modal-content { border-radius: 16px; border: none; }
+.modal-header.bg-primary {
+    background-color: var(--primary-color) !important;
+    border-bottom: 2px solid var(--secondary-color);
+}
+
+/* ── Cart items ── */
+.cart-item {
+    background: #fff;
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #eee;
+    box-shadow: 0 2px 5px rgba(0,0,0,.03);
+}
+.qty-btn {
+    width: 30px; height: 30px;
+    padding: 0; line-height: 1;
+    border-radius: 50%;
+}
+
+/* ── Chapa badge ── */
+.chapa-badge {
+    background: #f0faf4;
+    border-color: #c3e6cb !important;
+}
+
+/* ── Admin Sidebar ── */
+.sidebar {
+    background-color: var(--primary-color);
+    min-height: 100vh;
+    color: #fff;
+}
+.sidebar a {
+    color: rgba(255,255,255,.8);
+    text-decoration: none;
+    display: block;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 4px;
+    transition: background .2s;
+}
+.sidebar a:hover, .sidebar a.active {
+    background-color: rgba(255,255,255,.12);
+    color: var(--secondary-color);
+}
+
+/* ── KDS ── */
+.kds-card { border-top: 5px solid; }
+.kds-card.status-pending   { border-top-color: #dc3545; }
+.kds-card.status-preparing { border-top-color: var(--secondary-color); }
+.kds-card.status-ready     { border-top-color: #198754; }
+
+/* ── Mobile optimizations ── */
+@media (max-width: 576px) {
+    .navbar-brand { font-size: .95rem; }
+    .hero-banner h1 { font-size: 1.4rem; }
+    .menu-card .card-body { padding: .6rem; }
+    .modal-dialog { margin: .5rem; }
+    .sidebar { width: 100% !important; min-height: auto; }
+}
+
+/* ── Focus visible for accessibility ── */
+:focus-visible {
+    outline: 3px solid var(--secondary-color);
+    outline-offset: 2px;
+}
+
+/* ── Print ── */
+@media print {
+    .no-print { display: none !important; }
+    body { background: #fff; }
+    .receipt-card { box-shadow: none !important; border: 1px solid #ddd; margin-top: 0; }
+}

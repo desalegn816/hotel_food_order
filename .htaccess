@@ -1,0 +1,22 @@
+Options -Indexes
+DirectoryIndex index.php index.html
+
+# Gzip - only if module is loaded
+<IfModule mod_deflate.c>
+    AddOutputFilterByType DEFLATE text/html text/css text/javascript application/javascript
+</IfModule>
+
+# Caching - only if module is loaded
+<IfModule mod_expires.c>
+    ExpiresActive On
+    ExpiresByType text/css               "access plus 1 week"
+    ExpiresByType application/javascript "access plus 1 week"
+    ExpiresByType image/jpeg             "access plus 1 month"
+    ExpiresByType image/png              "access plus 1 month"
+</IfModule>
+
+# Rewrite - only if module is loaded
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteBase /hotel_food_order/
+</IfModule>
